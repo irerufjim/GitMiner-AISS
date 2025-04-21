@@ -1,3 +1,2 @@
-# GitMiner
- GitMiner - Mining tool for Git project platforms
-
+# AISSIntegrationProject
+AISS Integration Project Group 5
