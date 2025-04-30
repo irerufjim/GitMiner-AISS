@@ -1,6 +1,6 @@
 package aiss.gitminer.controller;
 
-import aiss.gitminer.exception.ProjectNotFoundException;
+import aiss.gitminer.exception.NotFoundException;
 import aiss.gitminer.model.Project;
 import aiss.gitminer.repository.ProjectRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,9 +37,9 @@ public class ProjectController {
     }
 
     @GetMapping("/{id}")
-    public Project findById(@PathVariable String id) throws ProjectNotFoundException {
+    public Project findById(@PathVariable String id) throws NotFoundException {
         if (!projectRepository.existsById(id)) {
-            throw new ProjectNotFoundException();
+            throw new NotFoundException();
         }
 
         return projectRepository.findById(id).get();
@@ -47,9 +47,9 @@ public class ProjectController {
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void update(@PathVariable String id, @RequestBody @Valid Project project) throws ProjectNotFoundException {
+    public void update(@PathVariable String id, @RequestBody @Valid Project project) throws NotFoundException {
         if (!projectRepository.existsById(id)) {
-            throw new ProjectNotFoundException();
+            throw new NotFoundException();
         }
 
         Project oldProject = projectRepository.findById(id).get();
@@ -63,9 +63,9 @@ public class ProjectController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable String id) throws ProjectNotFoundException {
+    public void delete(@PathVariable String id) throws NotFoundException {
         if (!projectRepository.existsById(id)) {
-            throw new ProjectNotFoundException();
+            throw new NotFoundException();
         }
 
         projectRepository.deleteById(id);
