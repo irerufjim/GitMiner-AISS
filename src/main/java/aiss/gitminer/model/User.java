@@ -18,15 +18,19 @@ public class User {
     @Id
     @JsonProperty("id")
     private String id;
+
     @JsonProperty("username")
     @NotEmpty(message = "The username cannot be empty")
     private String username;
+
     @JsonProperty("name")
     private String name;
+
     @JsonProperty("avatar_url")
-    private String avatarUrl;
+    private String avatar_url;
+
     @JsonProperty("web_url")
-    private String webUrl;
+    private String web_url;
 
     public String getId() {
         return id;
@@ -52,20 +56,20 @@ public class User {
         this.name = name;
     }
 
-    public String getAvatarUrl() {
-        return avatarUrl;
+    public String getAvatar_url() {
+        return avatar_url;
     }
 
-    public void setAvatarUrl(String avatarUrl) {
-        this.avatarUrl = avatarUrl;
+    public void setAvatar_url(String avatar_url) {
+        this.avatar_url = avatar_url;
     }
 
-    public String getWebUrl() {
-        return webUrl;
+    public String getWeb_url() {
+        return web_url;
     }
 
-    public void setWebUrl(String webUrl) {
-        this.webUrl = webUrl;
+    public void setWeb_url(String web_url) {
+        this.web_url = web_url;
     }
 
     @Override
@@ -84,13 +88,13 @@ public class User {
         sb.append('=');
         sb.append(((this.name == null)?"<null>":this.name));
         sb.append(',');
-        sb.append("avatarUrl");
+        sb.append("avatar_url");
         sb.append('=');
-        sb.append(((this.avatarUrl == null)?"<null>":this.avatarUrl));
+        sb.append(((this.avatar_url == null)?"<null>":this.avatar_url));
         sb.append(',');
-        sb.append("webUrl");
+        sb.append("web_url");
         sb.append('=');
-        sb.append(((this.webUrl == null)?"<null>":this.webUrl));
+        sb.append(((this.web_url == null)?"<null>":this.web_url));
         sb.append(',');
         if (sb.charAt((sb.length()- 1)) == ',') {
             sb.setCharAt((sb.length()- 1), ']');

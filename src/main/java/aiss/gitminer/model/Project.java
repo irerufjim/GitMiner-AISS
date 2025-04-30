@@ -23,7 +23,8 @@ public class Project {
 
     @JsonProperty("web_url")
     @NotEmpty(message = "The URL of the project cannot be empty")
-    public String webUrl;
+    public String web_url;
+
     @JsonProperty("commits")
     @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "projectId")
@@ -34,9 +35,19 @@ public class Project {
     @JoinColumn(name = "projectId")
     private List<Issue> issues;
 
-    public Project() {
-        commits = new ArrayList<>();
-        issues = new ArrayList<>();
+    public Project() {}
+    public Project(
+        String id,
+        String name,
+        String web_url,
+        List<Commit> commits,
+        List<Issue> issues
+    ) {
+        this.id = id;
+        this.name = name;
+        this.web_url = web_url;
+        this.commits = commits;
+        this.issues = issues;
     }
 
     public String getId() {
@@ -55,12 +66,12 @@ public class Project {
         this.name = name;
     }
 
-    public String getWebUrl() {
-        return webUrl;
+    public String getWeb_url() {
+        return web_url;
     }
 
-    public void setWebUrl(String webUrl) {
-        this.webUrl = webUrl;
+    public void setWeb_url(String web_url) {
+        this.web_url = web_url;
     }
 
     public List<Commit> getCommits() {

@@ -18,41 +18,42 @@ public class Issue {
     @JsonProperty("id")
     private String id;
 
-    @JsonProperty("ref_id")
-    private String refId;
     @JsonProperty("title")
     private String title;
+
     @JsonProperty("description")
     @Column(columnDefinition="TEXT")
     private String description;
+
     @JsonProperty("state")
     private String state;
 
     @JsonProperty("created_at")
-    private String createdAt;
+    private String created_at;
+
     @JsonProperty("updated_at")
-    private String updatedAt;
+    private String updated_at;
+
     @JsonProperty("closed_at")
-    private String closedAt;
+    private String closed_at;
+
     @JsonProperty("labels")
     @ElementCollection
     private List<String> labels;
+
     @JsonProperty("author")
     //@NotEmpty(message = "The author of the issue cannot be empty")
     @JoinColumn(name = "author_id",referencedColumnName = "id")
     @OneToOne(cascade=CascadeType.ALL)
     private User author;
+
     @JsonProperty("assignee")
     @JoinColumn(name = "assignee_id",referencedColumnName = "id")
     @OneToOne(cascade=CascadeType.ALL)
     private User assignee;
-    @JsonProperty("upvotes")
-    private Integer upvotes;
-    @JsonProperty("downvotes")
-    private Integer downvotes;
 
-    @JsonProperty("web_url")
-    private String webUrl;
+    @JsonProperty("votes")
+    private Integer votes;
 
     @JsonProperty("comments")
     @OneToMany(cascade = CascadeType.ALL)
@@ -65,14 +66,6 @@ public class Issue {
 
     public void setId(String id) {
         this.id = id;
-    }
-
-    public String getRefId() {
-        return refId;
-    }
-
-    public void setRefId(String refId) {
-        this.refId = refId;
     }
 
     public String getTitle() {
@@ -99,28 +92,28 @@ public class Issue {
         this.state = state;
     }
 
-    public String getCreatedAt() {
-        return createdAt;
+    public String getCreated_at() {
+        return created_at;
     }
 
-    public void setCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
+    public void setCreated_at(String created_at) {
+        this.created_at = created_at;
     }
 
-    public String getUpdatedAt() {
-        return updatedAt;
+    public String getUpdated_at() {
+        return updated_at;
     }
 
-    public void setUpdatedAt(String updatedAt) {
-        this.updatedAt = updatedAt;
+    public void setUpdated_at(String updated_at) {
+        this.updated_at = updated_at;
     }
 
-    public String getClosedAt() {
-        return closedAt;
+    public String getClosed_at() {
+        return closed_at;
     }
 
-    public void setClosedAt(String closedAt) {
-        this.closedAt = closedAt;
+    public void setClosed_at(String closed_at) {
+        this.closed_at = closed_at;
     }
 
     public List<String> getLabels() {
@@ -147,28 +140,12 @@ public class Issue {
         this.assignee = assignee;
     }
 
-    public Integer getUpvotes() {
-        return upvotes;
+    public Integer getVotes() {
+        return votes;
     }
 
-    public void setUpvotes(Integer upvotes) {
-        this.upvotes = upvotes;
-    }
-
-    public Integer getDownvotes() {
-        return downvotes;
-    }
-
-    public void setDownvotes(Integer downvotes) {
-        this.downvotes = downvotes;
-    }
-
-    public String getWebUrl() {
-        return webUrl;
-    }
-
-    public void setWebUrl(String webUrl) {
-        this.webUrl = webUrl;
+    public void setVotes(Integer votes) {
+        this.votes = votes;
     }
 
     public List<Comment> getComments() {
@@ -187,10 +164,6 @@ public class Issue {
         sb.append('=');
         sb.append(((this.id == null) ? "<null>" : this.id));
         sb.append(',');
-        sb.append("refId");
-        sb.append('=');
-        sb.append(((this.refId == null) ? "<null>" : this.refId));
-        sb.append(',');
         sb.append("title");
         sb.append('=');
         sb.append(((this.title == null) ? "<null>" : this.title));
@@ -203,17 +176,17 @@ public class Issue {
         sb.append('=');
         sb.append(((this.state == null) ? "<null>" : this.state));
         sb.append(',');
-        sb.append("createdAt");
+        sb.append("created_at");
         sb.append('=');
-        sb.append(((this.createdAt == null) ? "<null>" : this.createdAt));
+        sb.append(((this.created_at == null) ? "<null>" : this.created_at));
         sb.append(',');
-        sb.append("updatedAt");
+        sb.append("updated_at");
         sb.append('=');
-        sb.append(((this.updatedAt == null) ? "<null>" : this.updatedAt));
+        sb.append(((this.updated_at == null) ? "<null>" : this.updated_at));
         sb.append(',');
-        sb.append("closedAt");
+        sb.append("closed_at");
         sb.append('=');
-        sb.append(((this.closedAt == null) ? "<null>" : this.closedAt));
+        sb.append(((this.closed_at == null) ? "<null>" : this.closed_at));
         sb.append(',');
         sb.append("labels");
         sb.append('=');
@@ -227,13 +200,9 @@ public class Issue {
         sb.append('=');
         sb.append(((this.assignee == null) ? "<null>" : this.assignee));
         sb.append(',');
-        sb.append("upvotes");
+        sb.append("votes");
         sb.append('=');
-        sb.append(((this.upvotes == null) ? "<null>" : this.upvotes));
-        sb.append(',');
-        sb.append("downvotes");
-        sb.append('=');
-        sb.append(((this.downvotes == null) ? "<null>" : this.downvotes));
+        sb.append(((this.votes == null) ? "<null>" : this.votes));
         sb.append(',');
         sb.append("comments");
         sb.append('=');
