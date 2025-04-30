@@ -1,25 +1,34 @@
 package aiss.gitminer.controller;
 
 import aiss.gitminer.exception.NotFoundException;
-import aiss.gitminer.model.Comment;
 import aiss.gitminer.model.Issue;
 import aiss.gitminer.repository.IssueRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
-@ResponseStatus
+@RequestMapping("/gitminer/issues")
 public class IssueController {
 
     @Autowired
     IssueRepository issueRepository;
 
     @GetMapping
-    public List<Issue> findAll(@RequestParam String status){
-        return issueRepository.findAll();
+    public List<Issue> findAll(
+            @RequestParam(name = "state", required = false) String state,
+            @RequestParam(name = "authorId", required = false) String authorId
+    ) {
+        if (state != null && authorId != null) {
+            return issueRepository.findAllByStateAndAuthor(state, authorId);
+        } else if (state != null) {
+            return issueRepository.findAllByState(state);
+        } else if (authorId != null) {
+            return issueRepository.findAllByAuthor(authorId);
+        } else {
+            return issueRepository.findAll();
+        }
     }
 
     @GetMapping("/{id}")
@@ -27,7 +36,7 @@ public class IssueController {
         if(!issueRepository.existsById(id)){
             throw new NotFoundException();
         }
-        Optional<Issue> issue = issueRepository.findById(id);
+
         return issueRepository.findById(id).get();
     }
 
