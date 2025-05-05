@@ -1,7 +1,9 @@
 package aiss.gitminer.controller;
 
 import aiss.gitminer.exception.NotFoundException;
+import aiss.gitminer.model.Comment;
 import aiss.gitminer.model.Issue;
+import aiss.gitminer.repository.CommentRepository;
 import aiss.gitminer.repository.IssueRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -15,20 +17,15 @@ public class IssueController {
     @Autowired
     IssueRepository issueRepository;
 
+    @Autowired
+    CommentRepository commentRepository;
+
     @GetMapping
     public List<Issue> findAll(
             @RequestParam(name = "state", required = false) String state,
             @RequestParam(name = "authorId", required = false) String authorId
     ) {
-        if (state != null && authorId != null) {
-            return issueRepository.findAllByStateAndAuthor(state, authorId);
-        } else if (state != null) {
-            return issueRepository.findAllByState(state);
-        } else if (authorId != null) {
-            return issueRepository.findAllByAuthor(authorId);
-        } else {
-            return issueRepository.findAll();
-        }
+        return issueRepository.findAllByStateAndAuthor(state, authorId);
     }
 
     @GetMapping("/{id}")
@@ -38,6 +35,15 @@ public class IssueController {
         }
 
         return issueRepository.findById(id).get();
+    }
+
+    @GetMapping("/{id}/comments")
+    public List<Comment> findAll(@PathVariable String id) throws NotFoundException {
+        if(!issueRepository.existsById(id)){
+            throw new NotFoundException();
+        }
+
+        return issueRepository.findById(id).get().getComments();
     }
 
 }

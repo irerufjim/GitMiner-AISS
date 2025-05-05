@@ -1,13 +1,9 @@
 
 package aiss.gitminer.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import javax.annotation.Generated;
 import javax.persistence.*;
-import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
 import java.util.List;
 
 @Entity
@@ -43,12 +39,12 @@ public class Issue {
 
     @JsonProperty("author")
     //@NotEmpty(message = "The author of the issue cannot be empty")
-    @JoinColumn(name = "author_id",referencedColumnName = "id")
+    @JoinColumn(name = "author_id", referencedColumnName = "id")
     @OneToOne(cascade=CascadeType.ALL)
     private User author;
 
     @JsonProperty("assignee")
-    @JoinColumn(name = "assignee_id",referencedColumnName = "id")
+    @JoinColumn(name = "assignee_id", referencedColumnName = "id")
     @OneToOne(cascade=CascadeType.ALL)
     private User assignee;
 

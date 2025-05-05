@@ -22,6 +22,15 @@ public class ProjectController {
         return projectRepository.findAll();
     }
 
+    @GetMapping("/{id}")
+    public Project findOne(@PathVariable String id) throws NotFoundException {
+        if (!projectRepository.existsById(id)) {
+            throw new NotFoundException();
+        }
+
+        return projectRepository.findById(id).get();
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Project create(@RequestBody @Valid Project project) {
@@ -34,15 +43,6 @@ public class ProjectController {
                         project.getIssues()
                 )
         );
-    }
-
-    @GetMapping("/{id}")
-    public Project findById(@PathVariable String id) throws NotFoundException {
-        if (!projectRepository.existsById(id)) {
-            throw new NotFoundException();
-        }
-
-        return projectRepository.findById(id).get();
     }
 
     @PutMapping("/{id}")
