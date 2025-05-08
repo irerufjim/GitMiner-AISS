@@ -3,6 +3,14 @@ package aiss.gitminer.controller;
 import aiss.gitminer.exception.NotFoundException;
 import aiss.gitminer.model.Project;
 import aiss.gitminer.repository.ProjectRepository;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -10,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 import java.util.List;
 
+@Tag(name = "GitMiner Projects", description = "GitMiner Projects Collection")
 @RestController
 @RequestMapping("/gitminer/projects")
 public class ProjectController {
@@ -17,13 +26,58 @@ public class ProjectController {
     @Autowired
     ProjectRepository projectRepository;
 
+    @Operation(
+            summary = "Retrieve all projects",
+            description = "Retrieve all projects that are stored",
+            tags = { "GET" }
+    )
+    @ApiResponses({
+        @ApiResponse(
+                responseCode = "200",
+                description = "Success",
+                content = {
+                        @Content(
+                                array = @ArraySchema(schema = @Schema(implementation = Project.class)),
+                                mediaType ="application/json"
+                        )
+                }
+        )
+    })
     @GetMapping
     public List<Project> findAll() {
         return projectRepository.findAll();
     }
 
+    @Operation(
+            summary = "Retrieve a project",
+            description = "Retrieve a project that is stored given its ID",
+            tags = { "GET" }
+    )
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Success",
+                    content = {
+                            @Content(
+                                    schema =  @Schema(implementation = Project.class),
+                                    mediaType = "application/json"
+                            )
+                    }
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Not Found",
+                    content = {
+                        @Content(
+                                schema = @Schema()
+                        )
+                    }
+            )
+    })
     @GetMapping("/{id}")
-    public Project findOne(@PathVariable String id) throws NotFoundException {
+    public Project findOne(
+            @Parameter(description = "ID of the project") @PathVariable String id
+    ) throws NotFoundException {
         if (!projectRepository.existsById(id)) {
             throw new NotFoundException();
         }
@@ -31,9 +85,28 @@ public class ProjectController {
         return projectRepository.findById(id).get();
     }
 
+    @Operation(
+            summary = "Insert a project",
+            description = "Insert a project to store it",
+            tags = { "POST" }
+    )
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "201",
+                    description = "Success",
+                    content = {
+                            @Content(
+                                    schema =  @Schema(implementation = Project.class),
+                                    mediaType = "application/json"
+                            )
+                    }
+            )
+    })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Project create(@RequestBody @Valid Project project) {
+    public Project create(
+            @Parameter(description = "Data of the project") @RequestBody @Valid Project project
+    ) {
         return projectRepository.save(
                 new Project(
                         project.getId(),
@@ -45,9 +118,37 @@ public class ProjectController {
         );
     }
 
+    @Operation(
+            summary = "Update a project",
+            description = "Update a project that is stored given its ID and the new data",
+            tags = { "PUT" }
+    )
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "204",
+                    description = "No Content",
+                    content = {
+                            @Content(
+                                    schema =  @Schema()
+                            )
+                    }
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Not Found",
+                    content = {
+                            @Content(
+                                    schema = @Schema()
+                            )
+                    }
+            )
+    })
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void update(@PathVariable String id, @RequestBody @Valid Project project) throws NotFoundException {
+    public void update(
+            @Parameter(description = "ID of the project") @PathVariable String id,
+            @Parameter(description = "Data of the project") @RequestBody @Valid Project project
+    ) throws NotFoundException {
         if (!projectRepository.existsById(id)) {
             throw new NotFoundException();
         }
@@ -61,9 +162,36 @@ public class ProjectController {
         projectRepository.save(oldProject);
     }
 
+    @Operation(
+            summary = "Delete a project",
+            description = "Delete a project that is stored given its ID",
+            tags = { "DELETE" }
+    )
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "204",
+                    description = "No Content",
+                    content = {
+                            @Content(
+                                    schema =  @Schema()
+                            )
+                    }
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Not Found",
+                    content = {
+                            @Content(
+                                    schema = @Schema()
+                            )
+                    }
+            )
+    })
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable String id) throws NotFoundException {
+    public void delete(
+            @Parameter(description = "ID of the project") @PathVariable String id
+    ) throws NotFoundException {
         if (!projectRepository.existsById(id)) {
             throw new NotFoundException();
         }
