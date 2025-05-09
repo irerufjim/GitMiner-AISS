@@ -52,7 +52,7 @@ public class ProjectController {
             @Parameter(description = "Page number of the result set (0-based)") @RequestParam(defaultValue = "0") int page,
             @Parameter(description = "Number of projects to retrieve per page") @RequestParam(defaultValue = "10") int size,
             @Parameter(description = "Filter projects by name") @RequestParam(required = false) String name,
-            @Parameter(description = "Sort field for ordering results, prefix with '-' for descending order") @RequestParam(required = false) String order
+            @Parameter(description = "Order results (prefix with '-' for descending order)") @RequestParam(required = false) String order
     ) {
         Page<Project> pageProjects;
         // Order results if order param is supplied
