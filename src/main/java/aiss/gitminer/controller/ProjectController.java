@@ -12,6 +12,10 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -44,8 +48,30 @@ public class ProjectController {
         )
     })
     @GetMapping
-    public List<Project> findAll() {
-        return projectRepository.findAll();
+    public List<Project> findAll(
+            @Parameter(description = "Page number of the result set (0-based)") @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "Number of projects to retrieve per page") @RequestParam(defaultValue = "10") int size,
+            @Parameter(description = "Filter projects by name") @RequestParam(required = false) String name,
+            @Parameter(description = "Sort field for ordering results, prefix with '-' for descending order") @RequestParam(required = false) String order
+    ) {
+        Page<Project> pageProjects;
+        // Order results if order param is supplied
+        Pageable paging;
+        if(order != null) {
+            if (order.startsWith("-")) // Descending order
+                    paging = PageRequest.of(page, size, Sort.by(order.substring(1)).descending());
+            else // Ascending order
+                paging = PageRequest.of(page, size, Sort.by(order).ascending());
+        }
+        else
+            paging = PageRequest.of(page, size);
+
+        // Filter results if value for name is supplied
+        if (name != null)
+            pageProjects = projectRepository.findByName(name, paging);
+        else
+            pageProjects = projectRepository.findAll(paging);
+        return pageProjects.getContent();
     }
 
     @Operation(
