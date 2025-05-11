@@ -37,6 +37,7 @@ public class Issue {
 
     @JsonProperty("labels")
     @ElementCollection
+    @Column(length = 1000)
     private List<String> labels;
 
     @JsonProperty("author")
