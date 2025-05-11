@@ -6,6 +6,7 @@ import aiss.gitminer.model.User;
 import aiss.gitminer.repository.CommentRepository;
 import aiss.gitminer.repository.IssueRepository;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -74,6 +75,7 @@ class IssueControllerTest {
     }
 
     @Test
+    @DisplayName("Find all issues")
     public void testFindAllIssues() {
         List<Issue> issues = issueRepository.findAll();
         assertFalse(issues.isEmpty(), "The list of issues should not be empty");
@@ -91,6 +93,7 @@ class IssueControllerTest {
     }
 
     @Test
+    @DisplayName("Find one issue by id")
     void testFindOne() {
         String id = "1";
         Optional<Issue> retrievedIssue = issueRepository.findById(id);

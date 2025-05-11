@@ -3,6 +3,7 @@ package aiss.gitminer.controller;
 import aiss.gitminer.model.Commit;
 import aiss.gitminer.repository.CommitRepository;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -33,6 +34,7 @@ class CommitControllerTest {
     }
 
     @Test
+    @DisplayName("Find all commits")
     public void testFindAllCommits() {
         List<Commit> commits = commitRepository.findAll();
         String id = "1";
@@ -42,6 +44,7 @@ class CommitControllerTest {
     }
 
     @Test
+    @DisplayName("Find one commit by ID")
     public void testFindCommitById() {
         String id = "1";
         Optional<Commit> retrievedCommit = commitRepository.findById(id);
@@ -55,6 +58,7 @@ class CommitControllerTest {
     }
 
     @Test
+    @DisplayName("Find one commit by invalid ID")
     public void testFindCommitByInvalidId() {
         String invalidId = "99999999";
         Optional<Commit> retrievedCommit = commitRepository.findById(invalidId);
@@ -62,6 +66,7 @@ class CommitControllerTest {
     }
 
     @Test
+    @DisplayName("Update a commit")
     public void testUpdateCommit() {
         Optional<Commit> retrievedcommit = commitRepository.findById(commit.getId());
         assertTrue(retrievedcommit.isPresent());
@@ -76,6 +81,7 @@ class CommitControllerTest {
     }
 
     @Test
+    @DisplayName("Delete commit")
     public void testDeleteCommit() {
         commitRepository.deleteById(commit.getId());
         Optional<Commit> deletedCommit = commitRepository.findById(commit.getId());
